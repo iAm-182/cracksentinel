@@ -7,67 +7,185 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version tag (e.g. v2.0.0)'
+        description: 'Release version tag (e.g. v2.6.0)'
         required: true
-        default: 'v2.0.0'
+        default: 'v2.6.0'
 
 permissions:
   contents: write
 
 jobs:
-  build-and-release:
-    runs-on: ubuntu-latest
+  build-windows:
+    name: Build Windows Release (Rust)
+    runs-on: windows-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies & target
+        uses: Swatinem/rust-cache@v2
         with:
-          go-version: '1.22'
+          workspaces: rust -> target
 
-      - name: Verify vet and unit tests
+      - name: Resolve release metadata
+        id: meta
+        shell: pwsh
         run: |
-          go vet ./...
-          go test ./...
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ github.event.inputs.version }}" } else { "${{ github.ref_name }}" }
+          $ver = $tag.TrimStart('v', 'V')
+          $commit = (git rev-parse --short HEAD).Trim()
+          $bdate = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd")
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "ver=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "commit=$commit" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "bdate=$bdate" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
-      - name: Build cross-platform release binaries
+      - name: Run Rust workspace tests
+        working-directory: rust
         env:
-          CGO_ENABLED: '0'
+          CS_VERSION: ${{ steps.meta.outputs.ver }}
+          CS_GIT_COMMIT: ${{ steps.meta.outputs.commit }}
+          CS_BUILD_DATE: ${{ steps.meta.outputs.bdate }}
+        run: cargo test --workspace
+
+      - name: Build Windows release binaries (LTO + stripped)
+        working-directory: rust
+        env:
+          CS_VERSION: ${{ steps.meta.outputs.ver }}
+          CS_GIT_COMMIT: ${{ steps.meta.outputs.commit }}
+          CS_BUILD_DATE: ${{ steps.meta.outputs.bdate }}
+        run: cargo build --workspace --release
+
+      - name: Verify embedded version & package Windows artifacts
+        shell: pwsh
         run: |
-          set -euo pipefail
+          $ErrorActionPreference = "Stop"
+          $rel = "rust\target\release"
+          $out = "release-dist"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+
+          $verOut = & "$rel\scanner.exe" -version
+          Write-Host "scanner.exe -version => $verOut"
+          if ($verOut -notlike "*${{ steps.meta.outputs.ver }}*") {
+            throw "Version mismatch: expected ${{ steps.meta.outputs.ver }}, got $verOut"
+          }
+
+          foreach ($bin in @("CrackSentinel.exe", "scanner.exe", "scanner-batch.exe", "scanner-label.exe", "scanner-calibrate.exe")) {
+            Copy-Item -Force "$rel\$bin" "$out\$bin"
+          }
+
+          # Portable Windows bundle zip (exact structure expected by users)
+          $bundle = "release-bundle\CrackSentinel"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          Copy-Item -Force "$out\CrackSentinel.exe", "$out\scanner.exe", "CrackSentinel-Drop.bat", "CrackSentinel-UI.bat", "README.md" $bundle
+          Copy-Item -Recurse -Force "extension" "$bundle\extension"
+          Compress-Archive -Path "release-bundle\CrackSentinel" -DestinationPath "$out\CrackSentinel-Windows-Portable.zip" -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: release-dist/*
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux Server Releases (Rust)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust stable + aarch64 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-unknown-linux-gnu
+
+      - name: Install ARM64 cross-compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Cache Cargo dependencies & target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust -> target
+
+      - name: Resolve release metadata
+        id: meta
+        run: |
           TAG="${GITHUB_REF_NAME}"
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             TAG="${{ github.event.inputs.version }}"
           fi
           VER="${TAG#v}"
-          COMMIT="$(git rev-parse --short HEAD)"
-          BDATE="$(date -u +%Y-%m-%d)"
-          BASE_LD="-s -w -X gamecrack-scanner/internal/version.Version=${VER} -X gamecrack-scanner/internal/version.Commit=${COMMIT} -X gamecrack-scanner/internal/version.BuildDate=${BDATE}"
+          VER="${VER#V}"
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "bdate=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
 
-          mkdir -p release-dist
+      - name: Run Rust workspace tests on Linux
+        working-directory: rust
+        env:
+          CS_VERSION: ${{ steps.meta.outputs.ver }}
+          CS_GIT_COMMIT: ${{ steps.meta.outputs.commit }}
+          CS_BUILD_DATE: ${{ steps.meta.outputs.bdate }}
+        run: cargo test --workspace
 
-          # Windows Desktop GUI App (embeds cmd/desktop/resource_windows_amd64.syso studio icon + DPI manifest)
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "${BASE_LD} -H=windowsgui" -o release-dist/CrackSentinel.exe ./cmd/desktop
+      - name: Build Linux amd64 & arm64 server binaries
+        working-directory: rust
+        env:
+          CS_VERSION: ${{ steps.meta.outputs.ver }}
+          CS_GIT_COMMIT: ${{ steps.meta.outputs.commit }}
+          CS_BUILD_DATE: ${{ steps.meta.outputs.bdate }}
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+          CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+          AR_aarch64_unknown_linux_gnu: aarch64-linux-gnu-ar
+        run: |
+          set -euo pipefail
+          cargo build --release --bin scanner
+          cargo build --release --target aarch64-unknown-linux-gnu --bin scanner
+          mkdir -p ../release-dist
+          cp target/release/scanner ../release-dist/cracksentinel-linux-amd64
+          cp target/aarch64-unknown-linux-gnu/release/scanner ../release-dist/cracksentinel-linux-arm64
+          chmod +x ../release-dist/cracksentinel-linux-amd64 ../release-dist/cracksentinel-linux-arm64
+          ../release-dist/cracksentinel-linux-amd64 -version
 
-          # Windows CLI tools
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "${BASE_LD}" -o release-dist/scanner.exe ./cmd/scanner
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "${BASE_LD}" -o release-dist/scanner-batch.exe ./cmd/batch
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "${BASE_LD}" -o release-dist/scanner-label.exe ./cmd/label
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux
+          path: release-dist/*
+          if-no-files-found: error
 
-          # Linux server binaries (24/7 HomeServer)
-          GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "${BASE_LD}" -o release-dist/cracksentinel-linux-amd64 ./cmd/scanner
-          GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "${BASE_LD}" -o release-dist/cracksentinel-linux-arm64 ./cmd/scanner
+  publish-release:
+    name: Generate Checksums & Publish GitHub Release
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-dist
+          merge-multiple: true
 
-          # Portable Windows bundle zip
-          mkdir -p release-bundle/CrackSentinel
-          cp release-dist/CrackSentinel.exe release-dist/scanner.exe CrackSentinel-Drop.bat CrackSentinel-UI.bat README.md release-bundle/CrackSentinel/
-          cp -r extension release-bundle/CrackSentinel/extension
-          (cd release-bundle && zip -r ../release-dist/CrackSentinel-Windows-Portable.zip CrackSentinel)
-
-          # Generate SHA-256 checksums for built-in auto-updater verification
-          (cd release-dist && sha256sum CrackSentinel.exe scanner.exe scanner-batch.exe scanner-label.exe cracksentinel-linux-amd64 cracksentinel-linux-arm64 CrackSentinel-Windows-Portable.zip > checksums.txt)
-          cat release-dist/checksums.txt
+      - name: Generate SHA-256 checksums.txt
+        run: |
+          set -euo pipefail
+          cd release-dist
+          sha256sum \
+            CrackSentinel.exe \
+            scanner.exe \
+            scanner-batch.exe \
+            scanner-label.exe \
+            scanner-calibrate.exe \
+            cracksentinel-linux-amd64 \
+            cracksentinel-linux-arm64 \
+            CrackSentinel-Windows-Portable.zip \
+            > checksums.txt
+          cat checksums.txt
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -80,6 +198,7 @@ jobs:
             release-dist/scanner.exe
             release-dist/scanner-batch.exe
             release-dist/scanner-label.exe
+            release-dist/scanner-calibrate.exe
             release-dist/cracksentinel-linux-amd64
             release-dist/cracksentinel-linux-arm64
             release-dist/CrackSentinel-Windows-Portable.zip

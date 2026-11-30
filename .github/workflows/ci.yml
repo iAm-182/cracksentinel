@@ -7,53 +7,39 @@ on:
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
-      - name: gofmt
-        run: |
-          unformatted="$(gofmt -l cmd internal)"
-          if [ -n "$unformatted" ]; then
-            echo "these files are not gofmt-clean:"; echo "$unformatted"; exit 1
-          fi
-      - run: go vet ./...
-      - run: go test ./... -coverprofile=coverage.out
-      - run: go build -o /dev/null ./cmd/scanner
-
-  build:
-    needs: test
+  rust-test:
+    name: Rust Test (${{ matrix.os }})
     strategy:
       matrix:
-        include:
-          - { goos: windows, goarch: amd64, out: scanner.exe }
-          - { goos: linux, goarch: amd64, out: scanner }
-          - { goos: darwin, goarch: arm64, out: scanner-mac }
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust -> target
+
+      - name: Test Rust workspace
+        working-directory: rust
+        run: cargo test --workspace
+
+      - name: Check release build (scanner)
+        working-directory: rust
+        run: cargo build --release --bin scanner
+
+  go-legacy-test:
+    name: Legacy Go Sanity Check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version: "1.22"
-      - name: build
-        run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          COMMIT="$(git rev-parse --short HEAD)"
-          DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          LDFLAGS="-X gamecrack-scanner/internal/version.Version=${VERSION} -X gamecrack-scanner/internal/version.Commit=${COMMIT} -X gamecrack-scanner/internal/version.BuildDate=${DATE}"
-          # -s -w strips the symbol table: a smaller binary carries less
-          # string surface, which matters for a malware scanner.
-          CGO_ENABLED=0 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} \
-            go build -trimpath -ldflags "$LDFLAGS -s -w" -o ${{ matrix.out }} ./cmd/scanner
-      - uses: actions/upload-artifact@v4
-        with:
-          name: scanner-${{ matrix.goos }}-${{ matrix.goarch }}
-          path: ${{ matrix.out }}
-
-
+      - run: go vet ./...
+      - run: go test ./...

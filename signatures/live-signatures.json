@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.17.0559",
-  "updated_at": "2026-12-17T05:59:15Z",
+  "version": "2026.12.17.1316",
+  "updated_at": "2026-12-17T13:16:36Z",
   "description": "CrackSentinel Hot-Reloadable Threat Intelligence Database (SHA-256 IOCs & Live Signatures)",
   "hashes": [
     {
@@ -34,11 +34,6 @@
       "severity": 92
     },
     {
-      "sha256": "fac1c78ad1a78c93fcbc65b5f944be1c7877ed717f837965743cce228e33142b",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "fa67f0ff569665c67869ad9a00ef9be57c213f97b1e7addc4389ff01d045651a",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -64,22 +59,7 @@
       "severity": 92
     },
     {
-      "sha256": "f3f4ce8e697e8348fe8a3b5b88d7697c223e235fe7092a301ce577b6d02984dc",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "f206dd4704f710da44676fc81c2b1612553862f0b934303648745ac6b65bbdb9",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "f152ad181c8ecbbf8c3013fcf3b779dee9e145e736105dfc148b3b2935494dc2",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "f13682ee40d21e6bbfc9244535fa07b41c377546c553f8bc270f6e6fca7dd823",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -94,17 +74,7 @@
       "severity": 92
     },
     {
-      "sha256": "f0600759bedeabfc9c35b88837394a56c59e826a98d1667229b3a57bedbd8a90",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "f01705a07934d8194a9a7c552b9fc0f4aa6f4f13cb49cadf2162bded49c4c2e0",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "ef55c4a9bd15dea638942af8509ea55b2bff6ef400fc0c5a9d97988f8c8544ee",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -114,22 +84,7 @@
       "severity": 92
     },
     {
-      "sha256": "ec744da800f20150434e143e7109b6028cd844395d94c6d43a02585216be5c23",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "e7eeaa0e74899c8420fdecba3fb5ca38ac5e8ad6dcf482121560f17fdc950b59",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "e7998e1bfe25d8a711134a43658899288cde871914fcd19bb4f523c2bbe30f5f",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "e758fb916b398aeebaa4ce0451941fdb9715349768b32e030ef80e550ffd4508",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -155,16 +110,6 @@
     },
     {
       "sha256": "e19b27dfe9e425a5fae2f43b01ee4cd9cc33aca1f9a7f528b1e846dc2da402c1",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "e173d857460e89536b3f1095c0b9712bae8d7cd3ca13a0868901d90362004849",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "e0d3c797ee36861c39fb37fa1265f9a61bae149834376c0ad66d4bffe5be2334",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -199,11 +144,6 @@
       "severity": 92
     },
     {
-      "sha256": "d9a10c5e0170ed25127e1e12e6265a736a807de82d39aed9eb824483ef274918",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "d8c39235c5bc13192a64bd46b9fe4db7437fb8a186e51e9b21b690331d56cecb",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -215,11 +155,6 @@
     },
     {
       "sha256": "d66bab05951ea64df8f51a73b707ea9eb5133c24be49f89866847bf3df202ea3",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "d5421f30a7c43b8f57df33e02ff8dde528c92948418a929855a270649abf05cc",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -239,16 +174,6 @@
       "severity": 92
     },
     {
-      "sha256": "cfeab791aa6c3c2f6fdabe0eaf37a707edf7750080465619c5fb480523cd1601",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "cfa515b9683cdcd315e4b43330046047b0a25940369381902c7907512248a468",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "cbfcd0eec8ad2fb87530ad36d238b715d38479433d49eb2e225ceef37ab4112a",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -260,11 +185,6 @@
     },
     {
       "sha256": "c9959f720736dd07935b3a2915593e80dacb87c9277eba47e2a5c7e9ac92382c",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "c894f339127ec783354f440519702736576a41bcfd83cff88b403539bcc64909",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -384,11 +304,6 @@
       "severity": 92
     },
     {
-      "sha256": "a4044f4932bd4520ffc108c57c664df495fbed623369c012ae0a2a7187a1708d",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "a377f012756a5cc7a250f8f9d302960c9c5584dbdcb9a9537e801970b70e25be",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -444,21 +359,6 @@
       "severity": 92
     },
     {
-      "sha256": "979ff27297269fbd5f40d1367edc376245e76c3c66f367d6a7cc61c41a19ff4a",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "95f2578290c0d6457e492fe5f5c86f02f46fcca758cf6c80da65ca32544c6e0d",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "94d8fa0a0c301696cc231704eeac178048aae14a8c694b24e5a4bc33341cd669",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "944b83dfe0091c5b335c86b2c34864e0bf6bccabb4e1d455e229a59cf6a44984",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -489,22 +389,12 @@
       "severity": 92
     },
     {
-      "sha256": "91014c7d1adb4f8feabff383669d64be52f01d2dd94562d132ecf19a31dbf76a",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "90f9b8d1c9610ea11ace2a856b51754d130839dfa2a808396c277b82584981a9",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
     {
       "sha256": "9052573ef6bc5a1d9b490ba350e6cc778e4b8e82507745437d68ce11fa237fba",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "8fd6ec72b8adefefd29993783a497948fbca1c7da7dc6e0735a39d7a2fd84801",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -520,11 +410,6 @@
     },
     {
       "sha256": "8a6ebada8444539cbed9d85c8f142592815c742beecc88577fae9e253f3b469b",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "8a048c17657769884867713cd7071bcd73e83d479c032371f4f46fbaf09ef7a1",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -574,11 +459,6 @@
       "severity": 92
     },
     {
-      "sha256": "7d059a18b8dc63eab5998005d8d2ce26d9c077d594a00eaf976880dec7e38ad5",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "7c6ee8b404817acbcb09fa2b14cd530975b1873b5d69faa2031ad63914469c4b",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -624,11 +504,6 @@
       "severity": 92
     },
     {
-      "sha256": "742f46e957c53001da802fd84a56f5e5b77b4ebee4926796545a1f359dea1640",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "7153fde259789c94fcf235a668cf062c745e8b319ab92bffdcffb575371767d6",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -659,11 +534,6 @@
       "severity": 92
     },
     {
-      "sha256": "6e1fc57374e8c608f165a96d4b85752787ab0dd5a45f75678e88b57d994f13df",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "6e02f5d597623a0c27f3cc934e8013ac666b105d2716b97429703f1e77d10512",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -684,11 +554,6 @@
       "severity": 92
     },
     {
-      "sha256": "6886d4de8fe868f55e580b85ae5a5b44cc919a542897afc2e8f65aee8453ca33",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "68033a40209cb81e24aa3b4e2d710bfb37cf5702504fd3a4c3842b3b0f49459c",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -700,11 +565,6 @@
     },
     {
       "sha256": "66a2ab1d4ee82c3730323aa00a67c0e004f169c72d8732417a34644fc302d1d6",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "65a0e5779e64455325c1b748e1838885fa700c17c4ec2b7f57cb35ef5145e778",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -734,11 +594,6 @@
       "severity": 92
     },
     {
-      "sha256": "5f9d997bdd4738e40fefc98d5312f8352320c0f8ecce6b91a6f0a143be8da75f",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "5efdfd1698724d50b7c47be4fdf5886e6e1e23817705306c7d7aabdacf4995a1",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -760,11 +615,6 @@
     },
     {
       "sha256": "5b1a5e86066efcabf89540564317f4d51460bb097602b9ccf611f7187de84836",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "5a6759f3683afaf8d577be96d509cf8cbf7b9eda994ac8f15761e48e96d4bd37",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -884,27 +734,12 @@
       "severity": 92
     },
     {
-      "sha256": "4073a70bb28728ad1695cf879a7c5a3121d53d416e1f4342b8b4afcf4142d1e2",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "40396541b443f487db0f1c990c3b099d1b097a308e4b20dee4cf7f4af17ea303",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
     {
       "sha256": "3fea8eddf97745270ce23f891b2c8b1aff217cd456533bb528a2c9e83e52304c",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "3fbfb40614ed025ac358e242d92bd1ab96d280107eea30b1643bf6962dba5a86",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "3ef84d7ebec04c5f833773fa4921abd2587b20feb60d2854adf09c15fbe612be",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -964,11 +799,6 @@
       "severity": 92
     },
     {
-      "sha256": "30a19309d013db5b837d54ebbfe7cf3cb4ff47c6397b6828434d6e0738f4c11a",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "304fa81d1a93c24bb3ca26f7b878844f067b420e2a40552f9e9707581fd51a8d",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -979,17 +809,7 @@
       "severity": 92
     },
     {
-      "sha256": "2f85b027ff23bed089c3c73eaca7a6c2641f20dd28e7360cafd334c2a27db1de",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "2f2cfa8a35b0c1f9b74dedf5522f5616a029c9980f1d37adeca12dbd07a4fdd4",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "2ec4226e548e843ac27c991ceb5b71d0a1abc983b7d44b4f48a2cf8a456e3034",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -1044,11 +864,6 @@
       "severity": 92
     },
     {
-      "sha256": "25e3bdf7212b5d469d1fabd171ad41e6fe44cb127028da3de3cf3cb9b1a516d9",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
       "sha256": "25b13cb75408ed99df8f4b74bb85770232ff37bd815e4081b558f44b0c111465",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -1060,11 +875,6 @@
     },
     {
       "sha256": "24990fc919c6cc772b10f1ef2f28f338494faa0d76dc457fe91665c90425e26f",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "22b8d26717e05f56395ce1c0bddb071ad12aded9788bb9ba90f1918fd2e5c07d",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -1115,11 +925,6 @@
     },
     {
       "sha256": "1ac36a7b77bba1447995fd25d570a34d904fb3b86d8e763268b3ce6312da29b1",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "18b42eebe4a02ea84fc08894bef4a5040d556e48c35b1aa3b8992df8e698a759",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -1175,21 +980,6 @@
     },
     {
       "sha256": "10a767cc64bc3b5f466470ca78b5d48d587ffb3aae096701ab31a733c80d4e8e",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "0e10567746010fb3f1d0d01d8c568e6ecdcd1363dc1bf1f0e4be6df802cf632d",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "0a1935ff0262eaacc856cebb956aa91379899813214cdf04629fab78c135aa9c",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "095104198c3a2023bd102d9d571699168732ce40fc7ffb2c95b91a5fccdf5ed3",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -1290,6 +1080,11 @@
     },
     {
       "sha256": "fff28528b10414454fd8c175f78b22ba4aa8c23c64e62c39ac584ab9b49fdb46",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fff2512c5d599c5a4c01776bc239618a0582ba76008c55eeb26618482cd4eec4",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -1585,6 +1380,11 @@
     },
     {
       "sha256": "ffb0ed741b47c2df966cded819cc4ee3c2e6753f129eed433925a72b6ebbb073",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "ffb0ead4003ec8c69f16d0dee2acd2a841b097cd3735bed03cb1fe72ac78c7b7",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -2904,6 +2704,11 @@
       "severity": 92
     },
     {
+      "sha256": "fec33e089d7897f3afc5753bb68a444b1b94144c4d9bf619130dcb89bd2dd84f",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
       "sha256": "fec30072267b4c61ee18e42ca94c8c26785c911b8dc1e68e6fa1b8c5d31a3e6f",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -4049,6 +3854,11 @@
       "severity": 92
     },
     {
+      "sha256": "fde2cf4762d4c6edd0d4cecd955ff5980cce0cc3c87356972e3180788491026e",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
       "sha256": "fde1c890d54a3366e7d923000bc7bb668540932c6dad505a58f1cc0d596da150",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -4445,6 +4255,11 @@
     },
     {
       "sha256": "fd996a553b3186234a74338322b167f32fcb2472824eb76b0b9706c8acf84112",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fd994a74f803dd5a29f7cf82f48584c3e45850ed2bd2756357379deef70d1e32",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -5179,6 +4994,11 @@
       "severity": 92
     },
     {
+      "sha256": "fd144cfc2b959766945e85c9150eb05c9722e28d322925397bb81f140ad06de7",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
       "sha256": "fd13a6175b49ea75fd27fe777442cc9da576cecef5908f01a49ab87674154171",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -5330,11 +5150,6 @@
     },
     {
       "sha256": "fcfe529bde5611a1b9918616d4fbef071068f04802eba65299b12b1580e12558",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "fcfcdb3cfdd072ae2b01e93dde7b201b13178ec154cde533aaea7340148f6556",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     },
@@ -6000,6 +5815,191 @@
     },
     {
       "sha256": "fc900f85e6092458c14a4e87e5cfc5796e3bcf68f0397a57aebac07206469c15",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8f75bf3018a41ef81323e9eab1d9759b68bef1253c120e43dff1fe05212392",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8e4566a4df2d9fb4c1ad805e7f180f716fd4aa13e67db1f64aef9a612e2f17",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8ccab7127d77f786aa7165e0b8607b64ff67f695db334f08f5ed1617dcf010",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8a92be94e351ca20e2a0f4ebaf94df71599b588d691bf41e98c1e435d1a815",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc88930115be860f14103585d952ad079932fb05c68ed8176c25efa9e7998470",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc85ba426d34df9d22a183888a70a2f40e185724dcebc045f926b5ea124259d9",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc849f21b3876ad0d97cf7ba2c5a7f2ae70f1c0dcb5f51290e2bdfd6264cb5e9",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8454ca2b0394ddac9075e3caa237fd1bb395128b39929341e947902f9f86fb",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc844646ba45f4c1fae68b9420a24855fc4d86267b64978c955e3867d1bdab2a",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc828e689e955d0884d9dfa5231cfd68064590899139a3f2db01b1cd636ffe3d",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc827b26bd4847f014b647a0db0306609edf7af97077d172f9dbd8640767cf43",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8232675452dae13b29e5c5007da0e20488cc8624f4f040e39a4aa4e9c69b48",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc8222a33e80cfdebb4ed183a7f574f2eef60c1ff613c76f1297283b57c8b7d2",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc802461477f70b3f6d6f1415cc94f6103b9d13d81cba1759d88a91350a418a8",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc801bcfe509fa4a1ddd35ee1b4efcce9dfb155583d0c9690fc9012a15377a71",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7ec3891820b473e397b07954c59fc74c3c5d14ee1b8245273be19d102f44b9",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7e77a56772d5ff644da143718ee7dbaf7a1da37cceb446580cd5efb96a9835",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7db54964bd54f2a8eeed5e262dd3a39547b41181d40f996587d64cc8a93b99",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7d5d5456c32c2754cc33434303b6ce134711079bdd43bab9ec8acd05751d4f",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7c25178233b3f873d6ea367633ef006019d7bfa09e8478fcf9de43d68021e8",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7c1cc3664fb63c309c9cdc5a3e5b6477507e8922e3d7a011635e0f86057474",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7a887903e289e08375d6bc4b1794e05d5675322a3484589f3b7a6ffad29af9",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc7a5f0c42ab54269e1e01431df76387c541da7f035d87a62a947a1a9566e4ca",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc79fd0701ce2efc66633601096f3504e7e1166d66125fd1327053cc665f01eb",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc79e34e2ed6f231f0e3ccf77dc5123222188958950be44260b472750491c488",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc78d7365633479538302b41303fc07ccc5315b4d052f417738b6a86ebeafc83",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc77dbe592e4d80841b93c80a7208d6e123be403917a249778fa6b0f6ad1b5fe",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc75a6b235b22d875b1374899e94c423dd6ee7f1b94956da2d0b4e1808d854bb",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc752ca7353e4618ddc1d9c9698161a1ce540dc6f046247295c3694bb8a65028",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc72d14231e0d1f8f116e6287439a73614f8855b41940c364d12e4a9ca98abbf",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc729d0034386ce9d9d32464cba6622406866e0a6163a2d5ac3b027fd04e8671",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc71c62cba44df1a73846241736ee1a4a178b5eea733678cf7c6e7167496539b",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc710cc06bc6954eeed5331db55f571ab88d74089d2aeee1c6c5f041ffdef346",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc6fcee0d0aa4efee83f03cf0281d5e4623af59eca2ea51ef7a302aeabf6196c",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc6f9dbdf4b9f8dd1f5f3a74cb6e55119d3fe2c9db52436e10ba07842e6c3d7c",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc6f9650ccdde181bdb2723b54aa8dab9439620dcc6c547842fc205661b862c0",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
+      "sha256": "fc6e2865bb1034d463a6d075bd48b437a88610e0816870143147faee6c5e0b08",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     }

@@ -1,6 +1,6 @@
 {
-  "version": "2027.01.01.1956",
-  "updated_at": "2027-01-01T19:56:09Z",
+  "version": "2027.01.02.0634",
+  "updated_at": "2027-01-02T06:34:29Z",
   "description": "CrackSentinel Hot-Reloadable Threat Intelligence Database (SHA-256 IOCs & Live Signatures)",
   "hashes": [
     {
@@ -5669,6 +5669,11 @@
       "severity": 92
     },
     {
+      "sha256": "f095fdd55e29ec4195ec2064e04adc1a45a4c260f1b46c5959c7ce32ce69d632",
+      "family": "MultiSource-Malware-IOC",
+      "severity": 92
+    },
+    {
       "sha256": "f0958f0dffd47271e9d16ae1bd2bc866b278cfe8328663579959db9346ac5fcf",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
@@ -5995,11 +6000,6 @@
     },
     {
       "sha256": "eff6664c9de3d6bd06e88fa4edf5074e8d67efee8d9f35bbd5c80e051f53d5ae",
-      "family": "MultiSource-Malware-IOC",
-      "severity": 92
-    },
-    {
-      "sha256": "eff46e71e994e5dce8d505bef7b56bd4b78b8469f257788134aecdc91b1cc97c",
       "family": "MultiSource-Malware-IOC",
       "severity": 92
     }
